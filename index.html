@@ -8,6 +8,23 @@
 </head>
 <body>
   <canvas id="gl"></canvas>
+
+  <div class="bar-top" id="bar-top">
+    <button type="button" class="pbtn on" data-preset="curtain">CURTAIN</button>
+    <button type="button" class="pbtn" data-preset="flag">FLAG</button>
+    <button type="button" class="pbtn" data-preset="drape">DRAPE</button>
+    <button type="button" class="pbtn" data-preset="hammock">HAMMOCK</button>
+    <span class="sep">|</span>
+    <button type="button" id="wind-btn" class="on">WIND</button>
+    <button type="button" id="ball-btn">BALL</button>
+    <button type="button" id="wire-btn">WIRE</button>
+    <button type="button" id="reset-btn">RESET</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="hint">LMB grab &amp; fling &middot; RMB tear &middot; ALT+drag orbit &middot; scroll zoom &middot; W wind &middot; B ball &middot; R reset &middot; SPACE pause</div>
+
   <script src="math.js"></script>
   <script src="sim.js"></script>
   <script src="shaders.js"></script>
