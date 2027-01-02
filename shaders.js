@@ -61,6 +61,69 @@ void main() {
 }
 `;
 
+const WIRE_VS = `#version 300 es
+precision highp float;
+
+layout(location = 0) in vec3 aPos;
+uniform mat4 uVP;
+
+void main() {
+  gl_Position = uVP * vec4(aPos, 1.0);
+}
+`;
+
+const WIRE_FS = `#version 300 es
+precision highp float;
+
+out vec4 outColor;
+
+void main() {
+  outColor = vec4(0.78, 0.84, 0.92, 0.32);
+}
+`;
+
+const SPHERE_VS = `#version 300 es
+precision highp float;
+
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec3 aNorm;
+
+uniform mat4 uVP;
+uniform vec3 uCenter;
+uniform float uRadius;
+
+out vec3 vWorldPos;
+out vec3 vNorm;
+
+void main() {
+  vec3 wp = uCenter + aPos * uRadius;
+  vWorldPos = wp;
+  vNorm = aNorm;
+  gl_Position = uVP * vec4(wp, 1.0);
+}
+`;
+
+const SPHERE_FS = `#version 300 es
+precision highp float;
+
+in vec3 vWorldPos;
+in vec3 vNorm;
+
+uniform vec3 uCamPos;
+uniform vec3 uLightDir;
+
+out vec4 outColor;
+
+void main() {
+  vec3 N = normalize(vNorm);
+  vec3 L = normalize(uLightDir);
+  vec3 V = normalize(uCamPos - vWorldPos);
+  float diff = max(dot(N, L), 0.0);
+  float spec = pow(max(dot(N, normalize(L + V)), 0.0), 48.0) * 0.65;
+  vec3 col = vec3(0.16, 0.20, 0.26) * (0.32 + diff * 0.78) + vec3(0.92, 0.95, 1.0) * spec;
+  outColor = vec4(col, 1.0);
+}
+`;
 
 const FLOOR_VS = `#version 300 es
 precision highp float;
@@ -101,5 +164,29 @@ void main() {
   float fade = smoothstep(3.0, 20.0, length(vWorldPos.xz));
   col = mix(col, vec3(0.055, 0.063, 0.078), fade);
   outColor = vec4(col, 1.0);
+}
+`;
+
+const PIN_VS = `#version 300 es
+precision highp float;
+
+layout(location = 0) in vec3 aPos;
+uniform mat4 uVP;
+
+void main() {
+  gl_Position = uVP * vec4(aPos, 1.0);
+  gl_PointSize = 6.0;
+}
+`;
+
+const PIN_FS = `#version 300 es
+precision highp float;
+
+out vec4 outColor;
+
+void main() {
+  vec2 d = gl_PointCoord - 0.5;
+  if (dot(d, d) > 0.25) discard;
+  outColor = vec4(0.84, 0.87, 0.92, 1.0);
 }
 `;
