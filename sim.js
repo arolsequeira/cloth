@@ -321,7 +321,12 @@ function createClothSim() {
         const dz = pos[ib + 2] - pos[ia + 2];
         const dist = Math.hypot(dx, dy, dz) || 1e-6;
 
-
+        if (c.tearable && dist > c.rest * tearLimit) {
+          c.intact = 0;
+          state.tearCount++;
+          state.topologyDirty = true;
+          continue;
+        }
 
         const diff = ((dist - c.rest) / dist) * c.stiffness;
         const pa = pinned[c.a];
